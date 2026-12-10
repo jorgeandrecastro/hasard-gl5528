@@ -1,12 +1,12 @@
-[![crates.io](https://img.shields.io/crates/v/hazard3-gl5528.svg)](https://crates.io/crates/hazard3-gl5528)
-[![docs.rs](https://docs.rs/hazard3-gl5528/badge.svg)](https://docs.rs/hazard3-gl5528)
+[![crates.io](https://img.shields.io/crates/v/hasard-gl5528.svg)](https://crates.io/crates/hasard-gl5528)
+[![docs.rs](https://docs.rs/hasard-gl5528/badge.svg)](https://docs.rs/hasard-gl5528)
 [![License: GPL v2](https://img.shields.io/badge/License-GPL_v2-blue.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html)
 
-# hazard3-gl5528
+# hasard-gl5528
 
 An async `no_std` driver for the **GL5528** photoresistor (LDR), part of the
-independent [Hazard3 Async](https://github.com/jorgeandrecastro/hazard3-async) ecosystem.
-By default, it uses `hazard3-rp` on the RP2350 Hazard3 RISC-V cores.
+independent [Hasard Async](https://github.com/jorgeandrecastro/hasard-async) ecosystem.
+By default, it uses `hasard-rp` on the RP2350 Hasard RISC-V cores.
 The upstream Embassy HAL is also available for RP2040 and RP235x.
 See the [changelog](CHANGELOG.md) for the project history.
 
@@ -50,52 +50,52 @@ After version 0.2.2 is published on crates.io:
 
 ```toml
 [dependencies]
-hazard3-gl5528 = "0.2.2"
+hasard-gl5528 = "0.2.2"
 ```
 
 Once the changes are pushed, the Git version can also be used:
 
 ```toml
 [dependencies]
-hazard3-gl5528 = { git = "https://github.com/jorgeandrecastro/hazard3-gl5528" }
+hasard-gl5528 = { git = "https://github.com/jorgeandrecastro/hasard-gl5528" }
 ```
 
 ### Choosing the HAL and chip
 
-By default, `hal-hazard3` and `rp235xa` target the RP2350 Pico 2 with
+By default, `hal-hasard` and `rp235xa` target the RP2350 Pico 2 with
 `riscv32imac-unknown-none-elf`. The application must use the same HAL,
 for example:
 
 ```toml
 [dependencies]
-hazard3-gl5528 = "0.2.2"
-embassy-rp = { package = "hazard3-rp", version = "0.2", features = ["rp235xa"] }
+hasard-gl5528 = "0.2.2"
+embassy-rp = { package = "hasard-rp", version = "0.2", features = ["rp235xa"] }
 ```
 
-Also configure the runtime, linker, and other compatible Hazard3 crates
-according to the [Hazard3 Async guide](https://github.com/jorgeandrecastro/hazard3-async#quick-start).
-Do not mix upstream types or runtime drivers with their Hazard3 counterparts.
+Also configure the runtime, linker, and other compatible Hasard crates
+according to the [Hasard Async guide](https://github.com/jorgeandrecastro/hasard-async#quick-start).
+Do not mix upstream types or runtime drivers with their Hasard counterparts.
 For RP235xb, disable the default features and select
-`features = ["hal-hazard3", "rp235xb"]`.
+`features = ["hal-hasard", "rp235xb"]`.
 
 To use the **upstream Embassy** HAL on RP2040:
 
 ```toml
 [dependencies]
-hazard3-gl5528 = { version = "0.2.2", default-features = false, features = ["hal-upstream", "rp2040"] }
+hasard-gl5528 = { version = "0.2.2", default-features = false, features = ["hal-upstream", "rp2040"] }
 embassy-rp = { version = "0.10", features = ["rp2040"] }
 ```
 
 For upstream RP235x, replace `rp2040` with `rp235xa` (Pico 2) or `rp235xb`
 in both dependencies. `rp235x` remains an alias for `rp235xa` in this driver.
-Select exactly one HAL and one chip. The Hazard3 HAL does not support RP2040.
+Select exactly one HAL and one chip. The Hasard HAL does not support RP2040.
 
 ### Migration from `embassy-rp-gl5528`
 
 The former `embassy-rp-gl5528` releases have been yanked, not deleted:
 existing lockfiles can continue to use them. Replace the dependency with
-`hazard3-gl5528` and `use embassy_rp_gl5528::Gl5528` with
-`use hazard3_gl5528::Gl5528`. The default HAL is now Hazard3 rather than
+`hasard-gl5528` and `use embassy_rp_gl5528::Gl5528` with
+`use hasard_gl5528::Gl5528`. The default HAL is now Hasard rather than
 upstream Embassy: explicitly select `hal-upstream` and the chip to retain
 the previous environment. The `Gl5528` API and `read_raw` behavior remain unchanged.
 
@@ -112,7 +112,7 @@ use embassy_executor::Spawner;
 use embassy_rp::adc::{Adc, Channel, Config as AdcConfig};
 use embassy_rp::bind_interrupts;
 use embassy_rp::adc::InterruptHandler;
-use hazard3_gl5528::Gl5528;
+use hasard_gl5528::Gl5528;
 
 bind_interrupts!(struct Irqs {
     ADC_IRQ_FIFO => InterruptHandler;
@@ -176,7 +176,7 @@ Reads the sensor's raw ADC value.
 
 | Dependency    | Version    |
 |---------------|------------|
-| `hazard3-rp` (default) | 0.2 |
+| `hasard-rp` (default) | 0.2 |
 | `embassy-rp` (upstream alternative) | 0.10 |
 | Rust edition  | 2024       |
 | `no_std`      |  ✓         |
@@ -215,7 +215,7 @@ use embassy_rp::i2c::InterruptHandler as I2cInterruptHandler;
 
 // Light and sigmoid
 use sigmoid_q15::sigmoid_q15;
-use hazard3_gl5528::Gl5528;
+use hasard_gl5528::Gl5528;
 
 bind_interrupts!(struct Irqs {
     I2C0_IRQ => I2cInterruptHandler<I2C0>;

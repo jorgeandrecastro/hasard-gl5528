@@ -5,8 +5,8 @@ All notable changes to this project are documented in this file.
 ## [0.2.2] - Unreleased
 
 ### Changed
-- Renamed the package and library to `hazard3-gl5528` and `hazard3_gl5528` in the independent Hazard3 Async ecosystem.
-- Made `hazard3-rp` the default HAL for RP235xa, with upstream `embassy-rp` as an alternative.
+- Renamed the package and library to `hasard-gl5528` and `hasard_gl5528` in the independent Hasard Async ecosystem.
+- Made `hasard-rp` the default HAL for RP235xa, with upstream `embassy-rp` as an alternative.
 - Added explicit HAL and chip selection; `rp235x` remains an alias for `rp235xa`.
 - Documented migration and corrected the ADC resolution and voltage divider formula.
 

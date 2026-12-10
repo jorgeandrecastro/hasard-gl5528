@@ -1,15 +1,15 @@
 // Copyright (C) 2026 Jorge Andre Castro
 // GPL-2.0-or-later
-//! # hazard3-gl5528
+//! # hasard-gl5528
 //!
 //! Minimal async `no_std` driver for the **GL5528** photoresistor (LDR),
-//! part of the independent [Hazard3 Async](https://github.com/jorgeandrecastro/hazard3-async) ecosystem.
+//! part of the independent [Hasard Async](https://github.com/jorgeandrecastro/hasard-async) ecosystem.
 //! The upstream Embassy HAL is available as an alternative for RP2040 and RP235x.
-//! The `hal-hazard3` and `hal-upstream` features are mutually exclusive; select
+//! The `hal-hasard` and `hal-upstream` features are mutually exclusive; select
 //! exactly one chip from `rp2040`, `rp235xa`, and `rp235xb`.
-//! By default, `hal-hazard3` and `rp235xa` are enabled. The application must
-//! use the same HAL, for example `embassy-rp = { package = "hazard3-rp",
-//! version = "0.2", features = ["rp235xa"] }` for Hazard3.
+//! By default, `hal-hasard` and `rp235xa` are enabled. The application must
+//! use the same HAL, for example `embassy-rp = { package = "hasard-rp",
+//! version = "0.2", features = ["rp235xa"] }` for Hasard.
 //!
 //! ## Component description
 //!
@@ -47,7 +47,7 @@
 //! use embassy_rp::adc::{Adc, Channel, Config as AdcConfig};
 //! use embassy_rp::bind_interrupts;
 //! use embassy_rp::adc::InterruptHandler;
-//! use hazard3_gl5528::Gl5528;
+//! use hasard_gl5528::Gl5528;
 //!
 //! bind_interrupts!(struct Irqs {
 //!     ADC_IRQ_FIFO => InterruptHandler;
@@ -102,12 +102,12 @@
 #![no_std]
 #![forbid(unsafe_code)]
 
-#[cfg(all(feature = "hal-hazard3", feature = "hal-upstream"))]
-compile_error!("Select exactly one HAL: hal-hazard3 or hal-upstream.");
-#[cfg(not(any(feature = "hal-hazard3", feature = "hal-upstream")))]
-compile_error!("Select a HAL: hal-hazard3 or hal-upstream.");
-#[cfg(all(feature = "hal-hazard3", feature = "rp2040"))]
-compile_error!("The Hazard3 HAL does not support RP2040.");
+#[cfg(all(feature = "hal-hasard", feature = "hal-upstream"))]
+compile_error!("Select exactly one HAL: hal-hasard or hal-upstream.");
+#[cfg(not(any(feature = "hal-hasard", feature = "hal-upstream")))]
+compile_error!("Select a HAL: hal-hasard or hal-upstream.");
+#[cfg(all(feature = "hal-hasard", feature = "rp2040"))]
+compile_error!("The Hasard HAL does not support RP2040.");
 #[cfg(not(any(feature = "rp2040", feature = "rp235xa", feature = "rp235xb")))]
 compile_error!("Select a chip: rp2040, rp235xa or rp235xb.");
 #[cfg(any(
@@ -117,14 +117,14 @@ compile_error!("Select a chip: rp2040, rp235xa or rp235xb.");
 ))]
 compile_error!("Select exactly one chip: rp2040, rp235xa or rp235xb.");
 
-#[cfg(all(feature = "hal-upstream", not(feature = "hal-hazard3")))]
+#[cfg(all(feature = "hal-upstream", not(feature = "hal-hasard")))]
 use embassy_rp as selected_hal;
-#[cfg(feature = "hal-hazard3")]
-use hazard3_rp_backend as selected_hal;
-#[cfg(all(feature = "hal-upstream", not(feature = "hal-hazard3")))]
+#[cfg(feature = "hal-hasard")]
+use hasard_rp_backend as selected_hal;
+#[cfg(all(feature = "hal-upstream", not(feature = "hal-hasard")))]
 use selected_hal::adc::Async;
 use selected_hal::adc::{Adc, Channel};
-#[cfg(feature = "hal-hazard3")]
+#[cfg(feature = "hal-hasard")]
 use selected_hal::mode::Async;
 
 /// GL5528 photoresistor driver using the RP2040 or RP235x ADC.
@@ -135,7 +135,7 @@ use selected_hal::mode::Async;
 /// # Example
 ///
 /// ```rust,no_run
-/// # use hazard3_gl5528::Gl5528;
+/// # use hasard_gl5528::Gl5528;
 /// // Create the driver with the ADC and channel obtained from the HAL.
 /// // let mut sensor = Gl5528::new(adc, channel);
 /// // let raw: u16 = sensor.read_raw().await;
@@ -156,7 +156,7 @@ impl<'d> Gl5528<'d> {
     /// # Example
     ///
     /// ```rust,no_run
-    /// # use hazard3_gl5528::Gl5528;
+    /// # use hasard_gl5528::Gl5528;
     /// // let adc = Adc::new(p.ADC, Irqs, AdcConfig::default());
     /// // let channel = Channel::new_pin(p.PIN_26, embassy_rp::gpio::Pull::None);
     /// // let sensor = Gl5528::new(adc, channel);
@@ -180,7 +180,7 @@ impl<'d> Gl5528<'d> {
     /// # Example
     ///
     /// ```rust,no_run
-    /// # use hazard3_gl5528::Gl5528;
+    /// # use hasard_gl5528::Gl5528;
     /// # async fn example(mut sensor: Gl5528<'_>) {
     /// let raw: u16 = sensor.read_raw().await;
     ///
